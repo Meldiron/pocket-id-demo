@@ -3,15 +3,50 @@
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Astro</title>
+
+        <link rel="stylesheet" href="https://unpkg.com/launch.css" />
+    </head>
+    <body data-layout="website">
+        <header>
+            <nav>
+                <a href="/">My Site</a>
+                <menu>
+                    <li><a href="/">Home</a></li>
+                </menu>
+            </nav>
+        </header>
+        <main>
+            <section>
+                <button onclick="signIn()">Sign in with Pocket ID</button>
+            </section>
+        </main>
+
+        <script>
+            import { Client, Account } from "appwrite";
+
+            const client = new Client()
+                .setEndpoint("https://fra.cloud.appwrite.io/v1")
+                .setProject("astroapi-test-1777371086");
+
+            const account = new Account(client);
+
+            function signIn() {
+                const success = window.location.origin + "/dashboard";
+                const failure = window.location.origin + "/";
+
+                account.createOAuth2Session({
+                    provider: "oidc",
+                    success,
+                    failure,
+                });
+            }
+        </script>
+    </body>
 </html>
